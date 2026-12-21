@@ -1,60 +1,82 @@
-<!DOCTYPE html>``<html lang="es">
+[12/20/2026 11:45 PM] Daniel Quesada: <!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lotería de Cinco</title>
-<style> 
-body {
-margin: 0; font-family: Arial, sans-serif; background: linear-gradient(135deg,#10102d,#25205b,#111827); color: white; text-align: center;}
-header {
-padding: 35px 15px;
-background: linear-gradient(90deg,#5b21b6,#db2777,#f59e0b);}
-h1 { font-size: 36px; margin: 0;}
-header p { font-size: 16px;}
-main {
-max-width: 650px; margin: 30px auto; padding: 20px;}
-.panel {
-background: #202044;
-border:1px solid #d4af37;
-border-radius: 18px; padding: 25px;
-box-shadow: 0 0 25px #0008;}
-h2 { color: #facc15;}
-.prizes {
-display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin: 25px 0;}
-.prize {
-background: #312e81;
-border:1px solid #facc15;
-border-radius: 12px; padding: 16px 5px; font-weight: bold;}
-button {
-background: linear-gradient(90deg,#f59e0b,#facc15); color: #171717; border: none;
-border-radius: 12px;
-padding: 15px 35px;
-font-size: 18px;
-font-weight: bold; cursor: pointer;}
-footer { padding: 25px; color: #cbd5e1;
-}
-</style> </head> <body>
- <header>
-<h1>🎰 LOTERÍA DE CINCO</h1>
-<p>¡La emoción de jugar comienza aquí!</p>
-</header>
- <main>   <div class="panel">    <h2>🏆 Nuestros ocho premios</h2> <div class="prizes">
-       <div class="prize">⭐ Ambos</div>
-       <div class="prize">💎 Bonito</div>
-       <div class="prize">🐎 Caballito</div>
-       <div class="prize">🎯 Pinta esquina</div>
-       <div class="prize">🥉 Lotería de tres</div>
-       <div class="prize">🥈 Lotería de cuatro</div>
-       <div class="prize">🥇 Lotería de cinco</div>
-       <div class="prize">🔥 Largo</div>
-     </div>
-       <h2>🎮 ¡Prepárate para jugar!</h2>
-       <p>Una nueva experiencia de lotería online.</p>
-       <button type="button">PRÓXIMAMENTE</button>
-   </div>
- </main>
- <footer>
-   Lotería de Cinco © 2026
- </footer>
+<style>
+:root{--gold:#f6c453;--ink:#111827;--panel:#172033;--muted:#9ca3af}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#283653,#090d18 65%);color:#fff;min-height:100vh}
+header{text-align:center;padding:26px 14px 18px}h1{margin:0;color:var(--gold);font-size:clamp(28px,5vw,46px);letter-spacing:1px;text-shadow:0 3px 18px #000}header p{color:#d1d5db;margin:8px 0}
+main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:16px}.panel{background:#151e30;border:1px solid #34415a;border-radius:16px;padding:16px;box-shadow:0 12px 30px #0005}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,select{border:0;border-radius:10px;padding:11px 14px;font-weight:bold;cursor:pointer}button{background:var(--gold);color:#241a06}button.secondary{background:#334155;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}select{background:#fff;color:#111}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pill{background:#0c1423;border:1px solid #34415a;border-radius:10px;padding:9px 12px}
+.current{font-size:42px;font-weight:900;color:var(--gold);text-align:center;padding:8px}
+.drawn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ball{width:34px;height:34px;border-radius:50%;background:#f8fafc;color:#111;display:grid;place-items:center;font-weight:bold;font-size:12px}
+.prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.prize{background:#0d1626;border:1px solid #34415a;padding:10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.prize button{padding:8px;font-size:12px}
+.board-wrap{overflow-x:auto}.board{display:grid;grid-template-columns:repeat(7,minmax(38px,1fr));gap:5px;min-width:320px}.cell{height:42px;border-radius:8px;background:#e5e7eb;color:#111;display:grid;place-items:center;font-weight:bold;cursor:pointer;position:relative}.cell.blank{background:#253149;cursor:default}.cell.marked{background:var(--gold);box-shadow:inset 0 0 0 3px #fff}.rowlabel{grid-column:1/-1;color:var(--gold);font-size:12px;margin-top:5px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.player-card{background:#0d1626;border:1px solid #34415a;padding:10px;border-radius:10px;cursor:pointer}.player-card.active{border:2px solid var(--gold)}small,.muted{color:var(--muted)}
+#message{color:#fde68a;min-height:22px}
+@media(min-width:850px){main{grid-template-columns:1.1fr .9fr}.wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><h1>🎰 LOTERÍA DE CINCO</h1><p>La emoción de jugar, número a número</p></header>
+<main>
+<section class="panel">
+<h2>Partida de demostración</h2>
+<div class="controls">
+<label for="player">Jugador activo:</label>
+<select id="player"></select>
+<button id="draw">Sacar próximo número</button>
+<button class="secondary" id="reset">Reiniciar partida</button>
+</div>
+<div class="stats">
+<div class="pill">Turno: <strong id="turn">1</strong></div>
+<div class="pill">Números sacados: <strong id="count">0</strong> / 100</div>
+<div class="pill">Tiempo para reclamar: <strong id="timer">—</strong></div>
+</div>
+<div class="current" id="current">—</div>
+<p id="message">Selecciona un jugador y pulsa “Sacar próximo número”.</p>
+<h3>Números que han salido</h3><div class="drawn" id="drawn"></div>
+</section>
+<section class="panel">
+<h2>Los ocho premios</h2>
+<div class="prizes" id="prizes"></div>
+<p class="muted">Las reclamaciones de esta demostración se registran localmente. No se transfieren premios ni dinero.</p>
+</section>
+<section class="panel wide">
+<h2 id="boardTitle">Cartón del jugador 1</h2>
+<p class="muted">Toca manualmente un número de tu cartón para colocar la ficha. Los números no se marcan solos.</p>
+<div class="board-wrap"><div class="board" id="board"></div></div>
+</section>
+<section class="panel wide">
+<h2>Galería de cartones</h2>
+[12/20/2026 11:45 PM] Daniel Quesada: <div class="gallery" id="gallery"></div>
+</section>
+<section class="panel wide">
+<h3>Historial de reclamaciones</h3><div id="claims" class="muted">Todavía no hay reclamaciones.</div>
+<p class="muted">Aviso: esta versión es una demo en un solo navegador. No conecta teléfonos ni usa pagos reales.</p>
+</section>
+</main>
+<script>
+const prizes=["Ambos","Bonito","Caballito","Pinta esquina","Lotería de tres","Lotería de cuatro","Lotería de cinco","Largo"];
+let cards=[],drawn=[],claims=[],currentPlayer=0,turn=1,timerInterval=null,seconds=0;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeCard(){let rows=[];for(let d=0;d<10;d++){let nums=shuffle(Array.from({length:10},(_,i)=>d*10+i)).slice(0,5);let slots=shuffle([0,1,2,3,4,5,6]);let row=Array(7).fill(null);nums.forEach((n,i)=>row[slots[i]]=n);rows.push(row)}return rows}
+function init(){cards=Array.from({length:10},makeCard);drawn=[];claims=[];currentPlayer=0;turn=1;clearInterval(timerInterval);$("player").innerHTML="";for(let i=0;i<10;i++){let o=document.createElement("option");o.value=i;o.textContent="Jugador "+(i+1);$("player").append(o)}$("player").value="0";render();$("message").textContent="Partida nueva. ¡Que comience el juego!"}
+function render(){ $("turn").textContent=turn;$("count").textContent=drawn.length;$("current").textContent=drawn.length?String(drawn[drawn.length-1]).padStart(2,"0"):"—";$("drawn").innerHTML=drawn.slice().reverse().map(n=>`<span class="ball">${String(n).padStart(2,"0")}</span>`).join("");renderBoard();renderGallery();renderPrizes();renderClaims()}
+function renderBoard(){let board=$("board");board.innerHTML="";$("boardTitle").textContent="Cartón del jugador "+(currentPlayer+1);cards[currentPlayer].forEach((row,d)=>{let label=document.createElement("div");label.className="rowlabel";label.textContent=String(d*10).padStart(2,"0")+"–"+String(d*10+9).padStart(2,"0");board.append(label);row.forEach(n=>{let c=document.createElement("div");c.className="cell"+(n===null?" blank":"")+(n!==null&&cards[currentPlayer].marked?.has(n)?" marked":"");c.textContent=n===null?"":String(n).padStart(2,"0");if(n!==null)c.onclick=()=>mark(n);board.append(c)})})}
+function mark(n){if(!cards[currentPlayer].marked)cards[currentPlayer].marked=new Set();if(!drawn.includes(n)){ $("message").textContent="Ese número todavía no ha salido.";return}if(cards[currentPlayer].marked.has(n)){cards[currentPlayer].marked.delete(n)}else{cards[currentPlayer].marked.add(n)}renderBoard()}
+function renderGallery(){$("gallery").innerHTML=cards.map((c,i)=>`<div class="player-card ${i===currentPlayer?"active":""}" data-i="${i}"><strong>Jugador ${i+1}</strong><br><small>${c.flat().filter(n=>n!==null).length} números</small></div>`).join("");document.querySelectorAll(".player-card").forEach(el=>el.onclick=()=>{currentPlayer=Number(el.dataset.i);$("player").value=String(currentPlayer);renderBoard();renderGallery()})}
+function renderPrizes(){$("prizes").innerHTML=prizes.map(p=>`<div class="prize"><strong>${p}</strong><button data-prize="${p}">Reclamar</button></div>`).join("");document.querySelectorAll("[data-prize]").forEach(b=>b.onclick=()=>claim(b.dataset.prize))}
+function claim(p){if(!drawn.length){$("message").textContent="Primero debe salir al menos un número.";return}claims.push({prize:p,player:currentPlayer+1,number:drawn[drawn.length-1]});renderClaims();$("message").textContent="Reclamación registrada para "+p+", jugador "+(currentPlayer+1)+"."}
+function renderClaims(){$("claims").innerHTML=claims.length?claims.map(c=>`<div>• ${c.prize}: Jugador ${c.player} (al salir ${String(c.number).padStart(2,"0")})</div>`).join(""):"Todavía no hay reclamaciones."}
+function draw(){if(drawn.length>=100){$("message").textContent="Ya salieron todos los números.";return}let remaining=Array.from({length:100},(_,i)=>i).filter(n=>!drawn.includes(n));let n=remaining[Math.floor(Math.random()*remaining.length)];drawn.push(n);turn++;seconds=10;$("timer").
+[12/20/2026 11:45 PM] Daniel Quesada: textContent=seconds+" s";clearInterval(timerInterval);timerInterval=setInterval(()=>{seconds--;$("timer").textContent=seconds+" s";if(seconds<=0){clearInterval(timerInterval);$("timer").textContent="Tiempo terminado"}} ,1000);$("message").textContent="Salió el "+String(n).padStart(2,"0")+". Tienes 10 segundos para reclamar.";render()}
+$("draw").onclick=draw;$("reset").onclick=()=>{if(confirm("¿Reiniciar toda la partida?"))init()};$("player").onchange=e=>{currentPlayer=Number(e.target.value);renderBoard();renderGallery()};
+init();
+</script>
 </body>
-</html> 
+</html>
