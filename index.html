@@ -1,1 +1,55 @@
- html <!doctype html> <html lang="es"> <head>   <meta charset="utf-8" />  <meta name="viewport" content="width=device-width, initial-scale=1" />  <title>Lotería de Cinco</title> </head> <body> <main style="font-family: system-ui, -apple-system, Segoe UI, sans-serif; padding: 20px;">   <h1>Lotería de Cinco</h1>   <p>Demo base — sin dinero real, por ahora.</p> </main> </body> </html> 
+ { box-sizing: border-box; }
+body {
+margin: 0; font-family: Arial, sans-serif; background: linear-gradient(135deg,#10102d,#25205b,#111827); color: white; text-align: center;}
+header {
+padding: 35px 15px;
+background: linear-gradient(90deg,#5b21b6,#db2777,#f59e0b);}
+h1 { font-size: 36px; margin: 0;}
+header p { font-size: 16px;}
+main {
+max-width: 650px; margin: 30px auto; padding: 20px;}
+.panel {
+background: #202044;
+border:1px solid #d4af37;
+border-radius: 18px; padding: 25px;
+box-shadow: 0 0 25px #0008;}
+h2 { color: #facc15;}
+.prizes {
+display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin: 25px 0;}
+.prize {
+background: #312e81;
+border:1px solid #facc15;
+border-radius: 12px; padding: 16px 5px; font-weight: bold;}
+button {
+background: linear-gradient(90deg,#f59e0b,#facc15); color: #171717; border: none;
+border-radius: 12px;
+padding: 15px 35px;
+font-size: 18px;
+font-weight: bold; cursor: pointer;}
+footer { padding: 25px; color: #cbd5e1;
+}
+</head> <body>
+ <header>
+<h1>🎰 LOTERÍA DE CINCO</h1>
+<p>¡La emoción de jugar comienza aquí!</p>
+</header>
+ <main>   <div class="panel">    <h2>🏆 Nuestros ocho premios</h2> <div class="prizes">
+       <div class="prize">⭐ Ambos</div>
+       <div class="prize">💎 Bonito</div>
+       <div class="prize">🐎 Caballito</div>
+       <div class="prize">🎯 Pinta esquina</div>
+       <div class="prize">🥉 Lotería de tres</div>
+       <div class="prize">🥈 Lotería de cuatro</div>
+       <div class="prize">🥇 Lotería de cinco</div>
+       <div class="prize">🔥 Largo</div>
+     </div>
+       <h2>🎮 ¡Prepárate para jugar!</h2>
+       <p>Una nueva experiencia de lotería online.</p>
+       <button type="button">PRÓXIMAMENTE</button>
+   </div>
+ </main>
+ <footer>
+   Lotería de Cinco © 2026
+ </footer>
+</body>
+</html> 
