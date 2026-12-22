@@ -309,8 +309,8 @@ $("current").textContent = drawn.length
 : "—";
 
 $("drawn").innerHTML = drawn.slice().reverse()
-.map(n => <span class="ball">${String(n).padStart(2, "0")}</span>)
-.join("");
+  .map(n => `<span class="ball">${String(n).padStart(2, "0")}</span>`)
+  .join("");
 
 renderBoard();
 renderGallery();
