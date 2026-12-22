@@ -454,7 +454,7 @@ $("message").textContent =
 function renderClaims() {
 $("claims").innerHTML = claims.length
 ? claims.map(c =>
-<div>• ${c.prize}: Jugador ${c.player} (al salir ${String(c.number).padStart(2, "0")})</div>
+`<div>• ${c.prize}: Jugador ${c.player} (al salir ${String(c.number).padStart(2, "0")})</div>`
 ).join("")
 : "Todavía no hay reclamaciones.";
 }
