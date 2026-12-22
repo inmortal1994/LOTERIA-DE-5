@@ -382,7 +382,7 @@ renderBoard();
 
 function renderGallery() {
 $("gallery").innerHTML = cards.map((c, i) =>
-<div class="player-card ${i === currentPlayer ? "active" : ""}" data-i="${i}"> <strong>Jugador ${i + 1}</strong><br> <small>${c.flat().filter(n => n !== null).length} números</small> </div>
+`<div class="player-card ${i === currentPlayer ? "active" : ""}" data-i="${i}"><strong>Jugador ${i + 1}</strong><br><small>${c.flat().filter(n => n !== null).length} números</small></div>`
 ).join("");
 
 document.querySelectorAll(".player-card").forEach(el => {
