@@ -1,0 +1,12 @@
+{
+  "name": "Lotería de Cinco",
+  "short_name": "Lotería",
+  "description": "La emoción de jugar, número a número.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101b36",
+  "theme_color": "#101b36",
+  "lang": "es"
+}
