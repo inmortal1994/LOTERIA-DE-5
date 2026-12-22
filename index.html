@@ -19,6 +19,19 @@ main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:16px}.panel{back
 #message{color:#fde68a;min-height:22px}
 @media(min-width:850px){main{grid-template-columns:1.1fr .9fr}.wide{grid-column:1/-1}}
 </style>
+ <link rel="manifest" href="./manifest.webmanifest">
+
+<meta name="theme-color" content="#101b36">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Service Worker registrado"))
+      .catch(error => console.error("Error al registrar:", error));
+  });
+}
+</script>
 </head>
 <body>
 <header><h1>🎰 LOTERÍA DE CINCO</h1><p>La emoción de jugar, número a número</p></header>
