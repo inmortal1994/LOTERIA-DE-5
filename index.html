@@ -70,26 +70,453 @@ if ("serviceWorker" in navigator) {
 <section class="panel wide">
 <h3>Historial de reclamaciones</h3><div id="claims" class="muted">Todavía no hay reclamaciones.</div>
 <p class="muted">Aviso: esta versión es una demo en un solo navegador. No conecta teléfonos ni usa pagos reales.</p>
-</section>
-</main>
-<script>
-const prizes=["Ambos","Bonito","Caballito","Pinta esquina","Lotería de tres","Lotería de cuatro","Lotería de cinco","Largo"];
-let cards=[],drawn=[],claims=[],currentPlayer=0,turn=1,timerInterval=null,seconds=0;
-const $=id=>document.getElementById(id);
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function makeCard(){let rows=[];for(let d=0;d<10;d++){let nums=shuffle(Array.from({length:10},(_,i)=>d*10+i)).slice(0,5);let slots=shuffle([0,1,2,3,4,5,6]);let row=Array(7).fill(null);nums.forEach((n,i)=>row[slots[i]]=n);rows.push(row)}return rows}
-function init(){cards=Array.from({length:10},makeCard);drawn=[];claims=[];currentPlayer=0;turn=1;clearInterval(timerInterval);$("player").innerHTML="";for(let i=0;i<10;i++){let o=document.createElement("option");o.value=i;o.textContent="Jugador "+(i+1);$("player").append(o)}$("player").value="0";render();$("message").textContent="Partida nueva. ¡Que comience el juego!"}
-function render(){ $("turn").textContent=turn;$("count").textContent=drawn.length;$("current").textContent=drawn.length?String(drawn[drawn.length-1]).padStart(2,"0"):"—";$("drawn").innerHTML=drawn.slice().reverse().map(n=>`<span class="ball">${String(n).padStart(2,"0")}</span>`).join("");renderBoard();renderGallery();renderPrizes();renderClaims()}
-function renderBoard(){let board=$("board");board.innerHTML="";$("boardTitle").textContent="Cartón del jugador "+(currentPlayer+1);cards[currentPlayer].forEach((row,d)=>{let label=document.createElement("div");label.className="rowlabel";label.textContent=String(d*10).padStart(2,"0")+"–"+String(d*10+9).padStart(2,"0");board.append(label);row.forEach(n=>{let c=document.createElement("div");c.className="cell"+(n===null?" blank":"")+(n!==null&&cards[currentPlayer].marked?.has(n)?" marked":"");c.textContent=n===null?"":String(n).padStart(2,"0");if(n!==null)c.onclick=()=>mark(n);board.append(c)})})}
-function mark(n){if(!cards[currentPlayer].marked)cards[currentPlayer].marked=new Set();if(!drawn.includes(n)){ $("message").textContent="Ese número todavía no ha salido.";return}if(cards[currentPlayer].marked.has(n)){cards[currentPlayer].marked.delete(n)}else{cards[currentPlayer].marked.add(n)}renderBoard()}
-function renderGallery(){$("gallery").innerHTML=cards.map((c,i)=>`<div class="player-card ${i===currentPlayer?"active":""}" data-i="${i}"><strong>Jugador ${i+1}</strong><br><small>${c.flat().filter(n=>n!==null).length} números</small></div>`).join("");document.querySelectorAll(".player-card").forEach(el=>el.onclick=()=>{currentPlayer=Number(el.dataset.i);$("player").value=String(currentPlayer);renderBoard();renderGallery()})}
-function renderPrizes(){$("prizes").innerHTML=prizes.map(p=>`<div class="prize"><strong>${p}</strong><button data-prize="${p}">Reclamar</button></div>`).join("");document.querySelectorAll("[data-prize]").forEach(b=>b.onclick=()=>claim(b.dataset.prize))}
-function claim(p){if(!drawn.length){$("message").textContent="Primero debe salir al menos un número.";return}claims.push({prize:p,player:currentPlayer+1,number:drawn[drawn.length-1]});renderClaims();$("message").textContent="Reclamación registrada para "+p+", jugador "+(currentPlayer+1)+"."}
-function renderClaims(){$("claims").innerHTML=claims.length?claims.map(c=>`<div>• ${c.prize}: Jugador ${c.player} (al salir ${String(c.number).padStart(2,"0")})</div>`).join(""):"Todavía no hay reclamaciones."}
-function draw(){if(drawn.length>=100){$("message").textContent="Ya salieron todos los números.";return}let remaining=Array.from({length:100},(_,i)=>i).filter(n=>!drawn.includes(n));let n=remaining[Math.floor(Math.random()*remaining.length)];drawn.push(n);turn++;seconds=10;$("timer").
- textContent=seconds+" s";clearInterval(timerInterval);timerInterval=setInterval(()=>{seconds--;$("timer").textContent=seconds+" s";if(seconds<=0){clearInterval(timerInterval);$("timer").textContent="Tiempo terminado"}} ,1000);$("message").textContent="Salió el "+String(n).padStart(2,"0")+". Tienes 10 segundos para reclamar.";render()}
-$("draw").onclick=draw;$("reset").onclick=()=>{if(confirm("¿Reiniciar toda la partida?"))init()};$("player").onchange=e=>{currentPlayer=Number(e.target.value);renderBoard();renderGallery()};
+ const prizes = [
+"Ambos",
+"Bonito",
+"Caballito",
+"Pinta esquina",
+"Lotería de tres",
+"Lotería de cuatro",
+"Lotería de cinco",
+"Largo"
+];
+
+let cards = [];
+let drawn = [];
+let claims = [];
+let currentPlayer = 0;
+let turn = 1;
+let timerInterval = null;
+let seconds = 0;
+
+const $ = id => document.getElementById(id);
+
+function shuffle(a) {
+for (let i = a.length - 1; i > 0; i--) {
+let j = Math.floor(Math.random() * (i + 1));
+[a[i], a[j]] = [a[j], a[i]];
+}
+return a;
+}
+
+function makeCard() {
+let rows = [];
+
+for (let d = 0; d < 10; d++) {
+let nums = shuffle(
+Array.from({ length: 10 }, (_, i) => d * 10 + i)
+).slice(0, 5);
+
+let slots = shuffle([0, 1, 2, 3, 4, 5, 6]);
+let row = Array(7).fill(null);
+
+nums.forEach((n, i) => row[slots[i]] = n);
+rows.push(row);
+}
+
+return rows;
+}
+
+function init() {
+cards = Array.from({ length: 10 }, makeCard);
+drawn = [];
+claims = [];
+currentPlayer = 0;
+turn = 1;
+
+clearInterval(timerInterval);
+
+$("player").innerHTML = "";
+
+for (let i = 0; i < 10; i++) {
+let o = document.createElement("option");
+o.value = i;
+o.textContent = "Jugador " + (i + 1);
+$("player").append(o);
+}
+
+$("player").value = "0";
+render();
+$("message").textContent = "Partida nueva. ¡Que comience el juego!";
+}
+
+// Obtener los números ocupados de una fila,
+// conservando su posición en las siete columnas.
+function occupied(row) {
+return row
+.map((n, pos) => n === null ? null : { n, pos })
+.filter(x => x !== null);
+}
+
+function isMarked(n, card) {
+return card.marked && card.marked.has(n);
+}
+
+// Comprobar si se ha marcado un número
+// de cualquiera de las cuatro esquinas del cartón.
+function winsPintaEsquina(card) {
+const first = occupied(card[0]);
+const last = occupied(card[9]);
+
+const corners = [
+first[0].n,
+first[first.length - 1].n,
+last[0].n,
+last[last.length - 1].n
+];
+
+return corners.some(n => isMarked(n, card));
+}
+
+// Comprobar Ambos:
+// dos números marcados en una fila,
+// separados y sin ser los dos extremos.
+function winsAmbos(card) {
+for (const row of card) {
+const nums = occupied(row);
+
+for (let i = 0; i < nums.length; i++) {
+  for (let j = i + 1; j < nums.length; j++) {
+    const a = nums[i];
+    const b = nums[j];
+
+    const areTogether = b.pos - a.pos === 1;
+    const areBothEnds =
+      i === 0 && j === nums.length - 1;
+
+    if (
+      isMarked(a.n, card) &&
+      isMarked(b.n, card) &&
+      !areTogether &&
+      !areBothEnds
+    ) {
+      return true;
+    }
+  }
+}
+}
+
+return false;
+}
+
+// Bonito: dos números marcados
+// en casillas consecutivas de una misma fila.
+function winsBonito(card) {
+for (const row of card) {
+for (let i = 0; i < row.length - 1; i++) {
+const a = row[i];
+const b = row[i + 1];
+
+  if (
+    a !== null &&
+    b !== null &&
+    isMarked(a, card) &&
+    isMarked(b, card)
+  ) {
+    return true;
+  }
+}
+}
+
+return false;
+}
+
+// Caballito: dos números marcados
+// en filas consecutivas y la misma columna.
+function winsCaballito(card) {
+for (let r = 0; r < card.length - 1; r++) {
+for (let c = 0; c < 7; c++) {
+const a = card[r][c];
+const b = card[r + 1][c];
+
+  if (
+    a !== null &&
+    b !== null &&
+    isMarked(a, card) &&
+    isMarked(b, card)
+  ) {
+    return true;
+  }
+}
+}
+
+return false;
+}
+
+// Largo: marcar los dos extremos
+// ocupados de cualquier fila.
+function winsLargo(card) {
+for (const row of card) {
+const nums = occupied(row);
+
+if (
+  nums.length >= 2 &&
+  isMarked(nums[0].n, card) &&
+  isMarked(nums[nums.length - 1].n, card)
+) {
+  return true;
+}
+}
+
+return false;
+}
+
+// Loterías de tres, cuatro y cinco.
+function winsRowCount(card, amount) {
+return card.some(row =>
+occupied(row).filter(x => isMarked(x.n, card)).length >= amount
+);
+}
+
+// Comprobación individual de cada premio.
+function checkPrize(prize, card) {
+switch (prize) {
+case "Pinta esquina":
+return winsPintaEsquina(card);
+
+case "Ambos":
+  return winsAmbos(card);
+
+case "Bonito":
+  return winsBonito(card);
+
+case "Caballito":
+  return winsCaballito(card);
+
+case "Largo":
+  return winsLargo(card);
+
+case "Lotería de tres":
+  return winsRowCount(card, 3);
+
+case "Lotería de cuatro":
+  return winsRowCount(card, 4);
+
+case "Lotería de cinco":
+ return winsRowCount(card, 5);
+
+default:
+  return false;
+}
+}
+
+function render() {
+$("turn").textContent = turn;
+$("count").textContent = drawn.length;
+
+$("current").textContent = drawn.length
+? String(drawn[drawn.length - 1]).padStart(2, "0")
+: "—";
+
+$("drawn").innerHTML = drawn.slice().reverse()
+.map(n => <span class="ball">${String(n).padStart(2, "0")}</span>)
+.join("");
+
+renderBoard();
+renderGallery();
+renderPrizes();
+renderClaims();
+}
+
+function renderBoard() {
+let board = $("board");
+board.innerHTML = "";
+
+$("boardTitle").textContent =
+"Cartón del jugador " + (currentPlayer + 1);
+
+cards[currentPlayer].forEach((row, d) => {
+let label = document.createElement("div");
+label.className = "rowlabel";
+label.textContent =
+String(d * 10).padStart(2, "0") +
+"–" +
+String(d * 10 + 9).padStart(2, "0");
+
+board.append(label);
+
+row.forEach(n => {
+  let c = document.createElement("div");
+
+  c.className =
+    "cell" +
+    (n === null ? " blank" : "") +
+    (
+      n !== null &&
+      cards[currentPlayer].marked?.has(n)
+        ? " marked"
+        : ""
+    );
+
+  c.textContent =
+    n === null ? "" : String(n).padStart(2, "0");
+
+  if (n !== null) {
+    c.onclick = () => mark(n);
+  }
+
+  board.append(c);
+});
+});
+}
+
+function mark(n) {
+if (!cards[currentPlayer].marked) {
+cards[currentPlayer].marked = new Set();
+}
+
+if (!drawn.includes(n)) {
+$("message").textContent =
+"Ese número todavía no ha salido.";
+return;
+}
+
+if (cards[currentPlayer].marked.has(n)) {
+cards[currentPlayer].marked.delete(n);
+} else {
+cards[currentPlayer].marked.add(n);
+}
+
+renderBoard();
+}
+
+function renderGallery() {
+$("gallery").innerHTML = cards.map((c, i) =>
+<div class="player-card ${i === currentPlayer ? "active" : ""}" data-i="${i}"> <strong>Jugador ${i + 1}</strong><br> <small>${c.flat().filter(n => n !== null).length} números</small> </div>
+).join("");
+
+document.querySelectorAll(".player-card").forEach(el => {
+el.onclick = () => {
+currentPlayer = Number(el.dataset.i);
+$("player").value = String(currentPlayer);
+renderBoard();
+renderGallery();
+};
+});
+}
+
+function renderPrizes() {
+$("prizes").innerHTML = prizes.map(p => {
+const winner = claims.find(c => c.prize === p);
+
+return `
+  <div class="prize">
+    <strong>${p}</strong>
+    ${
+      winner
+        ? `<span>Ganador: J${winner.player}</span>`
+        : <button data-prize="${p}">Reclamar</button>
+    }
+  </div>
+`;
+}).join("");
+
+document.querySelectorAll("[data-prize]").forEach(b => {
+b.onclick = () => claim(b.dataset.prize);
+});
+}
+
+function claim(p) {
+const card = cards[currentPlayer];
+
+if (!drawn.length) {
+$("message").textContent =
+"Primero debe salir al menos un número.";
+return;
+}
+
+if (claims.some(c => c.prize === p)) {
+$("message").textContent =
+"Este premio ya tiene ganador.";
+return;
+}
+
+if (!checkPrize(p, card)) {
+$("message").textContent =
+"Todavía no tienes la combinación ganadora de " + p + ".";
+return;
+}
+
+claims.push({
+prize: p,
+player: currentPlayer + 1,
+number: drawn[drawn.length - 1]
+});
+
+render();
+
+$("message").textContent =
+"¡Felicidades! Jugador " +
+(currentPlayer + 1) +
+" ganó " + p + ".";
+}
+
+function renderClaims() {
+$("claims").innerHTML = claims.length
+? claims.map(c =>
+<div>• ${c.prize}: Jugador ${c.player} (al salir ${String(c.number).padStart(2, "0")})</div>
+).join("")
+: "Todavía no hay reclamaciones.";
+}
+
+function draw() {
+if (drawn.length >= 100) {
+$("message").textContent =
+"Ya salieron todos los números.";
+return;
+}
+
+let remaining = Array.from(
+{ length: 100 },
+(_, i) => i
+).filter(n => !drawn.includes(n));
+
+let n = remaining[
+Math.floor(Math.random() * remaining.length)
+];
+
+drawn.push(n);
+turn++;
+seconds = 10;
+
+$("timer").textContent = seconds + " s";
+
+clearInterval(timerInterval);
+
+timerInterval = setInterval(() => {
+seconds--;
+$("timer").textContent = seconds + " s";
+
+if (seconds <= 0) {
+  clearInterval(timerInterval);
+  $("timer").textContent = "Tiempo terminado";
+}
+}, 1000);
+
+$("message").textContent =
+"Salió el " +
+String(n).padStart(2, "0") +
+". Tienes 10 segundos para reclamar.";
+
+render();
+}
+
+$("draw").onclick = draw;
+
+$("reset").onclick = () => {
+ if (confirm("¿Reiniciar toda la partida?")) {
 init();
+}
+};
+
+$("player").onchange = e => {
+currentPlayer = Number(e.target.value);
+renderBoard();
+renderGallery();
+};
+
+init();
+
 </script>
 </body>
 </html>
