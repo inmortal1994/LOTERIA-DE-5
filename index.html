@@ -22,6 +22,7 @@ main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:16px}.panel{back
  <link rel="manifest" href="./manifest.webmanifest">
  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="theme-color" content="#101b36">
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 if ("serviceWorker" in navigator) {
@@ -80,6 +81,10 @@ if ("serviceWorker" in navigator) {
 "Lotería de cinco",
 "Largo"
 ];
+
+const SUPABASE_URL = "https://evkpnyntgecefszmdxmm.supabase.co/";
+const SUPABASE_ANON_KEY = "sb_publishable_Z5oWWeVC5GCea2mLM8RCpA_vTZZ96iG";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let cards = [];
 let drawn = [];
